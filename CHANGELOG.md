@@ -1,1 +1,1 @@
-- Fixed creative tab sorting not working unless a creative mode screen was opened at least once
+- Added bundle tweaks support for items tagged `inventoryessentials:bundles` in addition to `minecraft:bundles`, allowing independent expansion
