@@ -22,12 +22,12 @@ final class BundleAutoFillHandler {
     public void onTakeItemEntityPacket(Minecraft client, ClientboundTakeItemEntityPacket packet) {
         final var player = client.player;
         final var level = client.level;
-        if (player == null || level == null || packet.getPlayerId() != player.getId()) {
+        if (player == null || level == null || packet.playerId() != player.getId()) {
             return;
         }
 
-        if (level.getEntity(packet.getItemId()) instanceof ItemEntity itemEntity) {
-            pendingPickedUpStack = itemEntity.getItem().copyWithCount(packet.getAmount());
+        if (level.getEntity(packet.itemId()) instanceof ItemEntity itemEntity) {
+            pendingPickedUpStack = itemEntity.getItem().copyWithCount(packet.amount());
         } else {
             pendingPickedUpStack = ItemStack.EMPTY;
         }

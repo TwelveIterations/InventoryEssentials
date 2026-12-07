@@ -74,10 +74,7 @@ public class ModKeyMappings {
                     }
 
                     final var accessor = (AbstractContainerScreenAccessor) containerScreen;
-                    final var clickedOutside = accessor.callHasClickedOutside(event.mouseX(),
-                            event.mouseY(),
-                            accessor.getLeftPos(),
-                            accessor.getTopPos());
+                    final var clickedOutside = accessor.callHasClickedOutside(event.mouseX(), event.mouseY());
                     return clickedOutside && InventoryEssentialsClient.getInventoryControls(containerScreen)
                             .dropByType(containerScreen, containerScreen.getMenu().getCarried());
                 })
@@ -153,7 +150,8 @@ public class ModKeyMappings {
             return false;
         }
 
-        final var hoverSlot = ((AbstractContainerScreenAccessor) containerScreen).getHoveredSlot();
+        final var hoverSlotWidget = ((AbstractContainerScreenAccessor) containerScreen).callGetHoveredSlot();
+        final var hoverSlot = hoverSlotWidget != null ? hoverSlotWidget.slot() : null;
         if (InventoryEssentialsIgnores.shouldIgnoreSlot(containerScreen, hoverSlot)) {
             return false;
         }

@@ -83,7 +83,8 @@ public class InventoryEssentialsClient {
         }
 
         if (screen instanceof AbstractContainerScreen<?> containerScreen) {
-            Slot hoverSlot = ((AbstractContainerScreenAccessor) containerScreen).getHoveredSlot();
+            final var hoverSlotWidget = ((AbstractContainerScreenAccessor) containerScreen).callGetHoveredSlot();
+            final var hoverSlot = hoverSlotWidget != null ? hoverSlotWidget.slot() : null;
             if (hoverSlot == null || InventoryEssentialsIgnores.shouldIgnoreScreen(containerScreen) || InventoryEssentialsIgnores.shouldIgnoreSlot(containerScreen, hoverSlot)) {
                 return false;
             }
@@ -99,7 +100,8 @@ public class InventoryEssentialsClient {
     private static boolean onMouseClick(Screen screen, MouseButtonEvent event) {
         if (ModKeyMappings.keyDragTransfer.isActiveAndDown() && event.button() == InputConstants.MOUSE_BUTTON_LEFT || event.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
             if (screen instanceof AbstractContainerScreen<?> containerScreen) {
-                Slot hoverSlot = ((AbstractContainerScreenAccessor) containerScreen).getHoveredSlot();
+                final var hoverSlotWidget = ((AbstractContainerScreenAccessor) containerScreen).callGetHoveredSlot();
+                final var hoverSlot = hoverSlotWidget != null ? hoverSlotWidget.slot() : null;
                 if (hoverSlot != null && !InventoryEssentialsIgnores.shouldIgnoreScreen(containerScreen) && !InventoryEssentialsIgnores.shouldIgnoreSlot(containerScreen, hoverSlot)) {
                     // Consider the clicked slot as lastDragHoverSlot to avoid doing double shift-clicks on the first slot
                     // Double shift-clicks are a problem with modded slots that may have more than 64 items in them (e.g. upgraded Sophisticated Backpacks)
@@ -112,7 +114,8 @@ public class InventoryEssentialsClient {
 
     public static boolean onMouseDrag(Screen screen, double mouseX, double mouseY, int button, double horizontalAmount, double verticalAmount) {
         if (screen instanceof AbstractContainerScreen<?> containerScreen) {
-            Slot hoverSlot = ((AbstractContainerScreenAccessor) containerScreen).getHoveredSlot();
+            final var hoverSlotWidget = ((AbstractContainerScreenAccessor) containerScreen).callGetHoveredSlot();
+            final var hoverSlot = hoverSlotWidget != null ? hoverSlotWidget.slot() : null;
             if (hoverSlot == null || InventoryEssentialsIgnores.shouldIgnoreScreen(containerScreen) || InventoryEssentialsIgnores.shouldIgnoreSlot(containerScreen, hoverSlot)) {
                 return false;
             }
