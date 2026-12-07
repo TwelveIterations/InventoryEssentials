@@ -1,1 +1,1 @@
-- Added bundle tweaks support for items tagged `inventoryessentials:bundles` in addition to `minecraft:bundles`, allowing independent expansion
+- Updated to Minecraft 26.4
